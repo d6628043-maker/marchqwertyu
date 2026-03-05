@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>8 Наурыз Шақырту</title>
+
+<style>
+
+body{
+margin:0;
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#ff9ecf,#ffc6e5,#ffe6f3);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:25px;
+text-align:center;
+width:420px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+z-index:2;
+}
+
+h1{
+color:#ff2e88;
+font-size:34px;
+margin-bottom:10px;
+}
+
+.names{
+font-size:20px;
+margin:20px 0;
+color:#444;
+}
+
+.info{
+font-size:18px;
+margin-top:10px;
+}
+
+button{
+margin-top:25px;
+background:#ff2e88;
+color:white;
+border:none;
+padding:15px 30px;
+border-radius:12px;
+font-size:18px;
+cursor:pointer;
+}
+
+button:hover{
+background:#e02677;
+}
+
+/* қолтаңба */
+
+.signature{
+margin-top:25px;
+font-size:17px;
+color:#ff2e88;
+font-weight:bold;
+}
+
+/* 🌸 гүлдер анимациясы */
+
+.flower{
+position:absolute;
+top:-50px;
+font-size:28px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-50px) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🌷 8 Наурызға Шақырту </h1>
+
+<p><b>
+Сыныбымыздың көркем қызы Бақыт,  
+сені 8-наурызға арналған шағын отырысымызда асыға күтеміз!🌷
+</b></p>
+
+<div class="names">
+Бақыт 💖
+</div>
+
+<div class="info">
+📅 Күні: <b>07.03.2026</b> <br>
+📍 Орны: <b>Ердаулеттің үйі</b> <br>
+⏰ Уақыты: <b>18:00</b>
+</div>
+
+<button onclick="alert('Сіздерді күтеміз! 🌷')">
+Сені асыға күтеміз 🌷
+</button>
+
+<p class="signature">
+Сіздің келуіңіз біз үшін үлкен қуаныш!
+<br>
+Құрметпен, 10 "Ә" сынып жігіттері ❤️,
+</p>
+
+</div>
+
+<script>
+
+function createFlower(){
+const flower=document.createElement("div");
+flower.classList.add("flower");
+flower.innerHTML="🌸";
+
+flower.style.left=Math.random()*100+"vw";
+flower.style.animationDuration=(3+Math.random()*5)+"s";
+
+document.body.appendChild(flower);
+
+setTimeout(()=>{
+flower.remove();
+},8000);
+}
+
+setInterval(createFlower,400);
+
+</script>
+
+</body>
+</html>
